@@ -5,6 +5,8 @@
   "ai-translator.dashboard.autoTranslate": "Automatische Übersetzung",
   "ai-translator.dashboard.incremental": "Inkrementell (nur neue oder aktualisierte Einträge)",
   "ai-translator.dashboard.generateGlossary": "Glossar erstellen & speichern (empfohlen für konsistente Übersetzungen)",
+  "ai-translator.dashboard.useLlmJudge": "LLM-Übersetzungsprüfung",
+  "ai-translator.dashboard.useLlmJudgeInfo": "Eine zweite KI prüft Bedeutung, Auslassungen, Terminologie, Grammatik, Platzhalter und Sprachkonventionen. Dauert länger, kostet nichts; ab Standard verfügbar.",
   "ai-translator.dashboard.plansInfo": "Monatliche Abos mit kostenloser Testphase für neue Nutzer",
   "ai-translator.dashboard.remainingBalance": "{count} Zeichen verbleibend",
   "ai-translator.dashboard.viewPlans": "Tarife ansehen",

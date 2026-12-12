@@ -5,6 +5,8 @@
   "ai-translator.dashboard.autoTranslate": "Terjemahan otomatis",
   "ai-translator.dashboard.incremental": "Inkremental (hanya entri baru atau yang diperbarui)",
   "ai-translator.dashboard.generateGlossary": "Buat & Simpan Glosarium (disarankan untuk terjemahan yang konsisten)",
+  "ai-translator.dashboard.useLlmJudge": "Tinjauan terjemahan LLM",
+  "ai-translator.dashboard.useLlmJudgeInfo": "AI kedua memeriksa makna, bagian yang terlewat, istilah, tata bahasa, placeholder, dan konvensi bahasa. Menambah waktu tanpa biaya; tersedia pada paket Standard ke atas.",
   "ai-translator.dashboard.plansInfo": "Paket bulanan dengan uji coba gratis untuk pengguna baru",
   "ai-translator.dashboard.remainingBalance": "{count} karakter tersisa",
   "ai-translator.dashboard.viewPlans": "Lihat Paket",

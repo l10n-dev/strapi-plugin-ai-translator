@@ -39,6 +39,7 @@ export const useTranslation = () => {
       documentId: string;
       targetLocale: string;
       fields?: string[];
+      useLlmJudge?: boolean;
     }
   >(
     async (params) => {
@@ -60,6 +61,7 @@ export const useTranslation = () => {
       targetLocale: string;
       incremental?: boolean;
       generateGlossary?: boolean;
+      useLlmJudge?: boolean;
     }
   >(
     async (params) => {

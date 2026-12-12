@@ -5,6 +5,7 @@ export interface PluginSettings {
   selectedCategories: string[];
   incremental: boolean;
   generateGlossary: boolean;
+  useLlmJudge: boolean;
   lastTargetLocale: string;
 }
 
@@ -13,6 +14,7 @@ const DEFAULT_SETTINGS: PluginSettings = {
   selectedCategories: [],
   incremental: true,
   generateGlossary: false,
+  useLlmJudge: true,
   lastTargetLocale: '',
 };
 

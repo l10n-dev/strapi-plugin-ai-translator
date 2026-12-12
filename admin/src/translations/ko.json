@@ -5,6 +5,8 @@
   "ai-translator.dashboard.autoTranslate": "자동 번역",
   "ai-translator.dashboard.incremental": "점진적 (새 항목 또는 업데이트된 항목만)",
   "ai-translator.dashboard.generateGlossary": "용어집 생성 및 저장 (일관된 번역을 위해 권장됨)",
+  "ai-translator.dashboard.useLlmJudge": "LLM 번역 검토",
+  "ai-translator.dashboard.useLlmJudgeInfo": "두 번째 AI가 의미, 누락, 용어, 문법, 플레이스홀더 및 언어별 관례를 검토합니다. 시간이 더 걸리지만 추가 비용은 없습니다. Standard 이상에서 이용할 수 있습니다.",
   "ai-translator.dashboard.plansInfo": "신규 사용자 무료 체험이 포함된 월간 요금제",
   "ai-translator.dashboard.remainingBalance": "남은 문자 수: {count}자",
   "ai-translator.dashboard.viewPlans": "요금제 보기",

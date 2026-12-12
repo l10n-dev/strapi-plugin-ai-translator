@@ -39,6 +39,7 @@ export const Dashboard = () => {
   const [targetLocale, setTargetLocale] = useState("");
   const [incremental, setIncremental] = useState(true);
   const [generateGlossary, setGenerateGlossary] = useState(false);
+  const [useLlmJudge, setUseLlmJudge] = useState(true);
   const [selectedUids, setSelectedUids] = useState<string[]>([]);
   const [isBulkRunning, setIsBulkRunning] = useState(false);
   const [translatingUid, setTranslatingUid] = useState<string | undefined>();
@@ -74,6 +75,7 @@ export const Dashboard = () => {
       }
       setIncremental(settings.incremental ?? true);
       setGenerateGlossary(settings.generateGlossary ?? false);
+      setUseLlmJudge(settings.useLlmJudge ?? true);
       if (settings.selectedCategories?.length) {
         setSelectedUids(settings.selectedCategories);
       } else if (data?.contentTypes) {
@@ -205,6 +207,14 @@ export const Dashboard = () => {
     [updateSettings],
   );
 
+  const handleUseLlmJudgeChange = useCallback(
+    (checked: boolean) => {
+      setUseLlmJudge(checked);
+      updateSettings({ useLlmJudge: checked });
+    },
+    [updateSettings],
+  );
+
   const handleToggleSelect = useCallback(
     (uid: string) => {
       setSelectedUids((prev) => {
@@ -234,7 +244,7 @@ export const Dashboard = () => {
       if (!targetLocale) return;
       setTranslatingUid(uid);
       translateBulk.mutate(
-        { uids: [uid], targetLocale, incremental, generateGlossary },
+        { uids: [uid], targetLocale, incremental, generateGlossary, useLlmJudge },
         {
           onSuccess: () => {
             setIsBulkRunning(true);
@@ -250,6 +260,7 @@ export const Dashboard = () => {
       targetLocale,
       incremental,
       generateGlossary,
+      useLlmJudge,
       translateBulk,
       toggleNotification,
     ],
@@ -258,7 +269,13 @@ export const Dashboard = () => {
   const handleAutoTranslate = useCallback(() => {
     if (!targetLocale || selectedUids.length === 0) return;
     translateBulk.mutate(
-      { uids: selectedUids, targetLocale, incremental, generateGlossary },
+      {
+        uids: selectedUids,
+        targetLocale,
+        incremental,
+        generateGlossary,
+        useLlmJudge,
+      },
       {
         onSuccess: () => {
           setIsBulkRunning(true);
@@ -273,6 +290,7 @@ export const Dashboard = () => {
     selectedUids,
     incremental,
     generateGlossary,
+    useLlmJudge,
     translateBulk,
     toggleNotification,
   ]);
@@ -472,6 +490,24 @@ export const Dashboard = () => {
                       "Generate & Save Glossary (recommended for consistent translations)",
                   })}
                 </Checkbox>
+                <Flex direction="column" alignItems="flex-start" gap={1}>
+                  <Checkbox
+                    checked={useLlmJudge}
+                    onCheckedChange={handleUseLlmJudgeChange}
+                  >
+                    {formatMessage({
+                      id: getTrad("dashboard.useLlmJudge"),
+                      defaultMessage: "LLM translation review",
+                    })}
+                  </Checkbox>
+                  <Typography variant="pi" textColor="neutral600">
+                    {formatMessage({
+                      id: getTrad("dashboard.useLlmJudgeInfo"),
+                      defaultMessage:
+                        "A second AI reviews translations for major errors. Adds time, no charge; Standard plan and higher.",
+                    })}
+                  </Typography>
+                </Flex>
               </Flex>
               <QuotaDisplay remainingBalance={remainingBalance} />
             </Flex>

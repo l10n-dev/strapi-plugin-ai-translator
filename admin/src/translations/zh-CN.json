@@ -5,6 +5,8 @@
   "ai-translator.dashboard.autoTranslate": "自动翻译",
   "ai-translator.dashboard.incremental": "增量（仅限新条目或已更新条目）",
   "ai-translator.dashboard.generateGlossary": "生成并保存术语表（推荐，以确保翻译的一致性）",
+  "ai-translator.dashboard.useLlmJudge": "LLM 翻译审校",
+  "ai-translator.dashboard.useLlmJudgeInfo": "第二个 AI 会检查含义、遗漏、术语、语法、占位符和语言惯例。处理时间会增加，但不额外收费；Standard 及更高套餐可用。",
   "ai-translator.dashboard.plansInfo": "月度订阅，新用户可免费试用",
   "ai-translator.dashboard.remainingBalance": "剩余 {count} 字符",
   "ai-translator.dashboard.viewPlans": "查看套餐",

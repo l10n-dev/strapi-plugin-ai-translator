@@ -131,6 +131,7 @@ export default ({ strapi }: { strapi: any }) => {
         fields?: string[];
         incremental?: boolean;
         generateGlossary?: boolean;
+        useLlmJudge?: boolean;
       },
     ): Promise<TranslateEntryResult> {
       const settingsService = strapi
@@ -139,7 +140,8 @@ export default ({ strapi }: { strapi: any }) => {
       const contentTypeService = strapi
         .plugin("ai-translator")
         .service("content-type");
-      const apiKey = await settingsService.getApiKey();
+      const settings = await settingsService.getSettings();
+      const apiKey = settings.apiKey;
 
       if (!apiKey) {
         return {
@@ -190,6 +192,7 @@ export default ({ strapi }: { strapi: any }) => {
             schema: null,
             format: "json",
             generateGlossary: options?.generateGlossary || false,
+            useLlmJudge: options?.useLlmJudge ?? settings.useLlmJudge,
             scope: documentId,
           },
           apiKey,
@@ -325,7 +328,11 @@ export default ({ strapi }: { strapi: any }) => {
     async translateBulk(
       uids: string[],
       targetLocale: string,
-      options?: { incremental?: boolean; generateGlossary?: boolean },
+      options?: {
+        incremental?: boolean;
+        generateGlossary?: boolean;
+        useLlmJudge?: boolean;
+      },
     ) {
       // Reset immediately before any async work to avoid race with client polling
       abortBulk = false;
@@ -416,6 +423,7 @@ export default ({ strapi }: { strapi: any }) => {
             {
               incremental: options?.incremental,
               generateGlossary: options?.generateGlossary,
+              useLlmJudge: options?.useLlmJudge,
             },
           );
 

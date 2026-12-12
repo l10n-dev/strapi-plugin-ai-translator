@@ -5,6 +5,8 @@
   "ai-translator.dashboard.autoTranslate": "自動翻訳",
   "ai-translator.dashboard.incremental": "増分翻訳（新規または更新されたエントリのみ）",
   "ai-translator.dashboard.generateGlossary": "用語集を生成して保存する（一貫した翻訳のために推奨）",
+  "ai-translator.dashboard.useLlmJudge": "LLM翻訳レビュー",
+  "ai-translator.dashboard.useLlmJudgeInfo": "2つ目のAIが意味、欠落、用語、文法、プレースホルダー、地域の慣習を確認します。時間はかかりますが追加料金は不要です。Standard以上で利用できます。",
   "ai-translator.dashboard.plansInfo": "新規ユーザーは無料トライアル付きの月額プラン",
   "ai-translator.dashboard.remainingBalance": "残り {count} 文字",
   "ai-translator.dashboard.viewPlans": "プランを見る",

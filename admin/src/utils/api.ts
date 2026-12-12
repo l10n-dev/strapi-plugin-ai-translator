@@ -79,6 +79,7 @@ export const translateEntry = (
     targetLocale: string;
     incremental?: boolean;
     generateGlossary?: boolean;
+    useLlmJudge?: boolean;
     fields?: string[];
   },
 ) => pluginRequest(client, "post", "/translate", data);
@@ -90,6 +91,7 @@ export const translateBulk = (
     targetLocale: string;
     incremental?: boolean;
     generateGlossary?: boolean;
+    useLlmJudge?: boolean;
   },
 ) => pluginRequest(client, "post", "/translate/bulk", data);
 
