@@ -29,7 +29,7 @@ Translate your Strapi v5 i18n content with l10n.dev [AI localization](https://l1
 
 | Dashboard | Side-by-Side Editor |
 |-----------|-------------------|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Editor](docs/screenshots/editor.jpg) |
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Editor](docs/screenshots/editor.jpg) |
 
 ---
 
