@@ -8,6 +8,7 @@ interface PluginSettings {
   selectedCategories: string[];
   incremental: boolean;
   generateGlossary: boolean;
+  useLlmJudge: boolean;
   lastTargetLocale: string;
 }
 

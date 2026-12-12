@@ -3,7 +3,8 @@ export default ({ strapi }: { strapi: any }) => ({
     const translationService = strapi
       .plugin("ai-translator")
       .service("translation");
-    const { uid, documentId, targetLocale, fields } = ctx.request.body;
+    const { uid, documentId, targetLocale, fields, useLlmJudge } =
+      ctx.request.body;
 
     if (!uid || !documentId || !targetLocale) {
       return ctx.badRequest("uid, documentId, and targetLocale are required");
@@ -16,6 +17,7 @@ export default ({ strapi }: { strapi: any }) => ({
       {
         incremental: false, // Force incremental to false for selected translation
         generateGlossary: false, // Force generateGlossary to false for selected translation
+        useLlmJudge,
         fields,
       },
     );
@@ -49,8 +51,13 @@ export default ({ strapi }: { strapi: any }) => ({
     const translationService = strapi
       .plugin("ai-translator")
       .service("translation");
-    const { uids, targetLocale, incremental, generateGlossary } =
-      ctx.request.body;
+    const {
+      uids,
+      targetLocale,
+      incremental,
+      generateGlossary,
+      useLlmJudge,
+    } = ctx.request.body;
 
     if (!uids || !Array.isArray(uids) || uids.length === 0 || !targetLocale) {
       return ctx.badRequest("uids (array) and targetLocale are required");
@@ -60,6 +67,7 @@ export default ({ strapi }: { strapi: any }) => ({
     translationService.translateBulk(uids, targetLocale, {
       incremental: !!incremental,
       generateGlossary: !!generateGlossary,
+      useLlmJudge,
     });
 
     ctx.body = { status: "started", message: "Bulk translation started" };

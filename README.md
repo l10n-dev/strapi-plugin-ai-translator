@@ -19,6 +19,7 @@ Translate your Strapi v5 i18n content with l10n.dev [AI localization](https://l1
 - **Incremental Mode** — Only translate new/changed entries, saving your character quota.
 - **Usage Tracking** — Monitor usage and remaining balance.
 - **Persistent Preferences** — Selected target language, incremental toggle, and category selections are saved across sessions.
+- **LLM Translation Review** — A second AI reviews each translation against its source and fixes critical and major errors. Enabled by default; adds processing time but no charge. Available on the Standard plan and higher; ignored on lower plans.
 - **Localized UI** — The plugin interface is available in 11 languages. It follows the language you select in your Strapi profile.
 - **Translation Glossary** - Generate and save AI glossaries for consistent terminology across translations.
 
@@ -98,6 +99,7 @@ The plugin isn’t competing with the platform it’s solving the problems they 
 | `incremental` | Only translate new/changed entries | `true` |
 | `lastTargetLocale` | Remembers your last selected target language | _(auto)_ |
 | `selectedCategories` | Remembers which Content Types are checked for bulk translate | `[]` |
+| `useLlmJudge` | Review each translated string against its source and fix critical/major errors. Adds processing time but no charge; available on Standard and higher plans (ignored on lower plans). | `true` |
 
 All settings are managed through the Admin Panel UI — no file-based configuration needed.
 
@@ -197,7 +199,7 @@ All endpoints are admin-authenticated (`admin::isAuthenticatedAdmin`) and prefix
 | Strapi | `^5.0.0` |
 | Node.js | `>=18.0.0` |
 | `@strapi/design-system` | `^2.0.0` |
-| `ai-l10n-core` | `^1.12.1` |
+| `ai-l10n-core` | `^1.13.0` |
 
 > This plugin is **Strapi v5 only**. It is not compatible with Strapi v4.
 

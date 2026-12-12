@@ -17,6 +17,7 @@ export default ({ strapi }: { strapi: any }) => ({
       selectedCategories: true,
       incremental: true,
       generateGlossary: true,
+      useLlmJudge: true,
       lastTargetLocale: true,
     };
 
