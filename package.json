@@ -29,7 +29,7 @@
   "strapi": {
     "name": "ai-translator",
     "displayName": "L10n.dev - AI Translator",
-    "description": "Translate your i18n content with l10n.dev AI - bulk & per-field, side-by-side editor, free trial for new users",
+    "description": "Translate content with l10n.dev AI - bulk & per-field, side-by-side editor, AI review, glossary",
     "kind": "plugin"
   },
   "type": "commonjs",
